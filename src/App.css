@@ -1,38 +1,828 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+    box-sizing: border-box;
+}
+
+/* Light theme (default) */
+body {
+  background-color: #e5e5e5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark theme */
+body.theme-dark {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+body.theme-dark * {
+  color: #e0e0e0;
+}
+
+/* High contrast theme */
+body.theme-high-contrast {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body.theme-high-contrast * {
+  color: #000000;
+}
+
+/* Dyslexia-friendly theme */
+body.theme-dyslexia {
+  background-color: #fffacd;
+  font-family: 'OpenDyslexic', 'Trebuchet MS', 'Helvetica', sans-serif;
+  letter-spacing: 0.15em;
+  line-height: 1.9;
+  word-spacing: 0.2em;
+}
+
+body.theme-dyslexia * {
+  font-family: 'OpenDyslexic', 'Trebuchet MS', 'Helvetica', sans-serif;
+  letter-spacing: 0.15em;
+  line-height: 1.9;
+}
+
+body.theme-dyslexia h2 {
+  color: #2d2d2d;
+  font-weight: 700;
+  margin: 30px auto;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #8b7b3c;
+}
+
+body.theme-dyslexia h3, body.theme-dyslexia h4 {
+  font-weight: 700;
+  color: #2d2d2d;
+  margin-bottom: 15px;
+}
+
+body.theme-dyslexia .subtitle {
+  color: #555;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+body.theme-dyslexia .box {
+  background-color: #fffef5;
+  border: 3px solid #8b7b3c;
+  padding: 25px;
+  margin-bottom: 35px;
+}
+
+body.theme-dyslexia input,
+body.theme-dyslexia textarea,
+body.theme-dyslexia select {
+  background-color: #ffffff;
+  color: #2d2d2d;
+  border: 2px solid #8b7b3c;
+  padding: 12px;
+  font-size: 16px;
+  font-family: 'OpenDyslexic', 'Trebuchet MS', 'Helvetica', sans-serif;
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+body.theme-dyslexia input:focus,
+body.theme-dyslexia textarea:focus,
+body.theme-dyslexia select:focus {
+  outline: 3px solid #ff6b6b;
+  outline-offset: 2px;
+  border-color: #ff6b6b;
+}
+
+body.theme-dyslexia .add-btn,
+body.theme-dyslexia .edit-btn,
+body.theme-dyslexia .complete-btn,
+body.theme-dyslexia .save-btn {
+  background-color: #2d6a4f;
+  color: #fffacd;
+  border: 2px solid #2d6a4f;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 15px;
+  margin: 10px 5px;
+}
+
+body.theme-dyslexia .add-btn:hover,
+body.theme-dyslexia .edit-btn:hover,
+body.theme-dyslexia .complete-btn:hover,
+body.theme-dyslexia .save-btn:hover {
+  background-color: #1b4332;
+  border-color: #1b4332;
+}
+
+body.theme-dyslexia .delete-btn,
+body.theme-dyslexia .cancel-btn {
+  background-color: #d62828;
+  color: #fffacd;
+  border: 2px solid #d62828;
+}
+
+body.theme-dyslexia .delete-btn:hover,
+body.theme-dyslexia .cancel-btn:hover {
+  background-color: #9d2419;
+  border-color: #9d2419;
+}
+
+body.theme-dyslexia button {
+  font-family: 'OpenDyslexic', 'Trebuchet MS', 'Helvetica', sans-serif;
+  letter-spacing: 0.12em;
+  font-size: 15px;
+}
+
+body.theme-dyslexia label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin-bottom: 10px;
+  display: block;
+}
+
+body.theme-dyslexia .task-item {
+  background-color: #fffef5;
+  border: 2px solid #8b7b3c;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+body.theme-dyslexia .task-desc h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d2d2d;
+  margin-bottom: 12px;
+}
+
+body.theme-dyslexia .task-desc p {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 12px;
+  line-height: 1.9;
+}
+
+body.theme-dyslexia .task-info {
+  font-size: 15px;
+  color: #555;
+}
+
+body.theme-dyslexia .task-info span {
+  display: block;
+  margin: 8px 0;
+  padding: 8px;
+  background-color: #fffacd;
+  border-radius: 4px;
+}
+
+body.theme-dyslexia .filter-sect,
+body.theme-dyslexia .filter-options {
+  margin: 20px 0;
+}
+
+body.theme-dyslexia .filter-label {
+  font-size: 15px;
+  padding: 10px;
+  margin: 8px;
+}
+
+body.theme-dyslexia .empty-tasks {
+  background-color: #fff9e6;
+  border: 3px solid #8b7b3c;
+  color: #2d2d2d;
+  font-size: 18px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+/* Font size variants */
+.font-size-small {
+  font-size: 12px;
+}
+
+.font-size-small * {
+  font-size: inherit;
+}
+
+.font-size-medium {
+  font-size: 14px;
+}
+
+.font-size-medium * {
+  font-size: inherit;
+}
+
+.font-size-large {
+  font-size: 18px;
+}
+
+.font-size-large * {
+  font-size: inherit;
+}
+
+.font-size-extra-large {
+  font-size: 24px;
+}
+
+.font-size-extra-large * {
+  font-size: inherit;
+}
+
 .App {
   text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+  transition: background-color 0.3s ease;
   min-height: 100vh;
+  padding-bottom: 150px;
+}
+
+h2 {
+  font-size: 40px;
+  margin: 20px auto;
+  font-weight: 700;
+  color: #333;
+}
+
+body.theme-dark h2 {
+  color: #e0e0e0;
+}
+
+body.theme-high-contrast h2 {
+  color: #000;
+  border-bottom: 3px solid #000;
+  padding-bottom: 10px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+body.theme-dark .subtitle {
+  color: #aaa;
+}
+
+/* History Controls (Undo/Redo) */
+.history-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.history-btn {
+  padding: 10px 20px;
+  border: 2px solid #2970d9;
+  background-color: #f0f4ff;
+  color: #2970d9;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.history-btn:hover:not(.disabled) {
+  background-color: #2970d9;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(41, 112, 217, 0.3);
+}
+
+.history-btn:focus {
+  outline: 3px solid #ff6b6b;
+  outline-offset: 2px;
+}
+
+.history-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #ccc;
+  color: #999;
+}
+
+.undo-btn {
+  border-color: #6c757d;
+  background-color: #f8f9fa;
+  color: #6c757d;
+}
+
+.undo-btn:hover:not(.disabled) {
+  background-color: #6c757d;
+  color: white;
+  border-color: #6c757d;
+}
+
+.redo-btn {
+  border-color: #28a745;
+  background-color: #f0fff4;
+  color: #28a745;
+}
+
+.redo-btn:hover:not(.disabled) {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+/* Dark theme for history controls */
+body.theme-dark .history-btn {
+  background-color: #3d3d3d;
+  border-color: #555;
+  color: #64b5f6;
+}
+
+body.theme-dark .history-btn:hover:not(.disabled) {
+  background-color: #64b5f6;
+  color: #2d2d2d;
+}
+
+body.theme-dark .undo-btn {
+  border-color: #888;
+  color: #aaa;
+}
+
+body.theme-dark .undo-btn:hover:not(.disabled) {
+  background-color: #888;
+  color: white;
+  border-color: #888;
+}
+
+body.theme-dark .redo-btn {
+  border-color: #52d868;
+  color: #52d868;
+}
+
+body.theme-dark .redo-btn:hover:not(.disabled) {
+  background-color: #52d868;
+  color: #2d2d2d;
+  border-color: #52d868;
+}
+
+/* High contrast for history controls */
+body.theme-high-contrast .history-btn {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+body.theme-high-contrast .history-btn:hover:not(.disabled) {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+body.theme-high-contrast .history-btn.disabled {
+  border-color: #cccccc;
+  color: #cccccc;
+  background-color: #eeeeee;
+}
+
+/* Dyslexia-friendly for history controls */
+body.theme-dyslexia .history-controls {
+  margin-bottom: 30px;
+  gap: 15px;
+}
+
+body.theme-dyslexia .history-btn {
+  padding: 12px 24px;
+  border: 2px solid #8b7b3c;
+  background-color: #fffef5;
+  color: #2d2d2d;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'OpenDyslexic', 'Trebuchet MS', 'Helvetica', sans-serif;
+  letter-spacing: 0.12em;
+}
+
+body.theme-dyslexia .history-btn:hover:not(.disabled) {
+  background-color: #2d6a4f;
+  color: #fffacd;
+  border-color: #2d6a4f;
+}
+
+body.theme-dyslexia .history-btn.disabled {
+  opacity: 0.4;
+  background-color: #f5f5f5;
+  border-color: #ccc;
+  color: #999;
+}
+
+body.theme-dyslexia .undo-btn {
+  border-color: #8b7b3c;
+}
+
+body.theme-dyslexia .redo-btn {
+  border-color: #2d6a4f;
+}
+
+.box {
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 30px;
+    width: 400px;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+body.theme-dark .box {
+  background-color: #2d2d2d;
+  color: #e0e0e0;
+}
+
+body.theme-high-contrast .box {
+  background-color: #ffffff;
+  border: 3px solid #000;
+  color: #000;
+}
+
+body.theme-dyslexia .box {
+  background-color: #fffacd;
+  border: 2px solid #333;
+}
+
+.box h3 {
+  margin-top: 0;
+  font-size: 24px;
+  background-color: transparent;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+body.theme-dark .box h3 {
+  color: #e0e0e0;
+}
+
+input {
+  width: 100%;
+  max-width: 85%;
+  margin-bottom: 20px;
+  border: 1px solid #e0e0e0;
+  height: 30px;
+  padding: 12px;
+  border-radius: 3px;
+  box-sizing: border-box;
+  font-size: 16px;
+  resize: vertical;
+  height: 45px;
+  transition: border-color 0.2s ease;
+}
+
+input:focus {
+  outline: 2px solid #2970d9;
+  outline-offset: 2px;
+  border-color: #2970d9;
+}
+
+body.theme-dark input {
+  background-color: #3d3d3d;
+  color: #e0e0e0;
+  border-color: #555;
+}
+
+body.theme-high-contrast input {
+  background-color: #ffffff;
+  color: #000;
+  border: 2px solid #000;
+}
+
+textarea {
+  width: 100%;
+  max-width: 85%;
+  margin-bottom: 20px;
+  border: 1px solid #d0cece;
+  height: 30px;
+  padding: 12px;
+  border-radius: 3px;
+  height: 60px;
+  box-sizing: border-box;
+  font-size: 16px;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+textarea:focus {
+  outline: 2px solid #2970d9;
+  outline-offset: 2px;
+  border-color: #2970d9;
+}
+
+body.theme-dark textarea {
+  background-color: #3d3d3d;
+  color: #e0e0e0;
+  border-color: #555;
+}
+
+body.theme-high-contrast textarea {
+  background-color: #ffffff;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.task-name, .task-desc {
+  background-color: #fff;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 0px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.label-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000;
+  padding: 5px 30px;
+}
+
+.date-input {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 3px;
+  width: 40%;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  max-width: 75%;
+  white-space: nowrap;
+  margin-top: 0;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  width: 15px;
+  height: 15px;
+  white-space: nowrap;
+}
+
+.radio-label input {
+  margin: 0;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #2970d9;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #0055ff;
+}
+
+.filter-sect {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+.filter-sect h3 {
+  margin-top: 0;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.filter-options {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.filter-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+}
+
+.filter-label input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.task-list-box {
+  width: 97%;
+  margin: 0 auto 50px auto;
+}
+
+.empty-tasks {
+  background-color: #e3f2fd;
+  border: 2px solid #2970d9;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  color: #1976d2;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+body.theme-dark .empty-tasks {
+  background-color: #1e3a5f;
+  border-color: #64b5f6;
+  color: #90caf9;
+}
+
+.task-item {
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+.task-item:focus-within {
+  box-shadow: 0 0 0 3px #2970d9;
+}
+
+body.theme-dark .task-item {
+  background-color: #2d2d2d;
+  color: #e0e0e0;
+}
+
+body.theme-high-contrast .task-item {
+  background-color: #ffffff;
+  border: 3px solid #000;
+  color: #000;
+}
+
+.task-desc h4 {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  text-align: left;
+
+}
+
+.task-desc p {
+  margin: 0 0 5px 0;
+  color: #666;
+  font-size: 18px;
+  text-align: left;
+}
+
+.task-info {
+  font-size: 16px;
+  color: #666;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 15px; 
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.task-info span{
+  margin: 0 0 5px 0;
+  display: block;
+  color: #666;
+}
+
+.task-action {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn, .delete-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
   color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+  transition: all 0.2s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.edit-btn, .delete-btn:focus, .complete-btn:focus {
+  outline: 2px solid #ff6b6b;
+  outline-offset: 2px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.edit-btn {
+  background-color: #2970d9;
+  transition: background-color 0.2s ease;
+}
+
+.edit-btn:hover {
+  background-color: #0055ff;
+}
+
+.complete-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+
+.complete-btn:hover {
+  background-color: #218838;
+}
+
+.delete-btn {
+    background-color: #f44336;
+    transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #d32f2f;
+}
+
+.task-item.edit-mode {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.edit-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.edit-inputs label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 18px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.edit-inputs input, .edit-inputs textarea, .edit-inputs select {
+  margin-top: 5px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.save-btn, .cancel-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+
+.save-btn:focus, .cancel-btn:focus {
+  outline: 2px solid #ff6b6b;
+  outline-offset: 2px;
+}
+
+.save-btn {
+  background-color: #2970d9;
+  transition: background-color 0.2s ease;
+}
+
+.save-btn:hover {
+  background-color: #0055ff;
+}
+
+.cancel-btn {
+    background-color: #f44336;
+    transition: background-color 0.2s ease;
+}
+
+.cancel-btn:hover {
+    background-color: #d32f2f;
 }
